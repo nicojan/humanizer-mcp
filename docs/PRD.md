@@ -98,4 +98,4 @@ None. This is a public read-only MCP. Data updates flow via `git push` to the so
 
 - Content profiles may expand beyond the initial four types (academic, marketing, tech, prose)
 - Anti-patterns collection grows by editing `data/anti_patterns.json` in this repo and pushing; the host then restarts the container, which pulls the latest data on entrypoint
-- DNS rebinding protection is currently disabled for cloudflared compatibility; tightening to a `Host` allowlist is a deferred follow-up (see `humanizer_mcp/server.py`)
+- DNS rebinding protection is enabled in HTTP mode: the `Host` allowlist is `PUBLIC_HOST` plus the localhost entries (see `humanizer_mcp/server.py`). Stdio mode does not use it
