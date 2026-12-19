@@ -281,12 +281,12 @@
   "ecosystem_workflow": {
     "pipeline_position": "layer_2",
     "role": "Human texture. Edits for human-likeness after brand voice is applied.",
-    "call_order": "Call mcp-humanizer LAST, after mcp-writer-for-human has shaped the draft's voice and tone.",
+    "call_order": "Call this server last, after any brand-voice server or style guide has shaped the draft's voice and tone.",
     "upstream": {
-      "server": "mcp-writer-for-human",
+      "server": "A brand-voice server or style guide, when the writer uses one.",
       "role": "Brand voice: tone, word choice, audience, formatting.",
-      "relationship": "mcp-writer-for-human rules take precedence for brand voice decisions. mcp-humanizer never overrides brand tone; it only adjusts structural and psycholinguistic texture."
+      "relationship": "Brand-voice rules take precedence for decisions about brand voice. This server never overrides brand tone; it only adjusts structural and psycholinguistic texture."
     },
-    "overlap_policy": "Some rules appear in both servers (e.g., shared word avoidances). When overlap exists, both apply for their respective reasons. mcp-writer-for-human flags words for brand tone; mcp-humanizer flags them as AI detection signals."
+    "overlap_policy": "Some rules can appear in both places, such as shared word avoidances. When they overlap, both apply for their own reasons. A brand-voice source flags a word for brand tone; this server flags it as an AI detection signal."
   }
 }
