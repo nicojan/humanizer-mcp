@@ -15,9 +15,9 @@ that cannot find one instance cannot count three.
 import json
 import pathlib
 
-from src.checker import run_checks
-from src.checker.budgets import find_budget_overruns
-from src.checker.loader import load_document_budgets
+from humanizer_mcp.checker import run_checks
+from humanizer_mcp.checker.budgets import find_budget_overruns
+from humanizer_mcp.checker.loader import load_document_budgets
 
 DATA = pathlib.Path(__file__).resolve().parents[2] / "data"
 

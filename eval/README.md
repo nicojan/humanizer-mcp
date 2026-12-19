@@ -2,7 +2,7 @@
 
 Dev-only measurement tooling. **No API calls, no models, no network**: pure
 deterministic Python plus the deployed checker (imported read-only). Never
-modifies `src/` or the Docker image, and adds no third-party dependencies.
+modifies `humanizer_mcp/` or the Docker image, and adds no third-party dependencies.
 Implements Steps 0-2 of
 `docs/superpowers/specs/2026-06-28-humanizer-eval-methodology-design.md`.
 The Step-2 decision grid and its conclusion are recorded in `eval/FINDINGS.md`.

@@ -4,8 +4,8 @@ coordinations close together is a strong structural signal. This promotes the
 'rule-of-three density' check from a manual_review note to a located must_clear
 finding (proposed-rules.md #10)."""
 
-from src.checker import run_checks
-from src.checker.structures import find_rule_of_three_density
+from humanizer_mcp.checker import run_checks
+from humanizer_mcp.checker.structures import find_rule_of_three_density
 
 
 def test_two_adjacent_triads_flagged():

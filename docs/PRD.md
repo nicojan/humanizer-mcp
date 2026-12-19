@@ -8,7 +8,7 @@ The server does **not** rewrite text itself. It provides rules, patterns, substi
 
 ## Role in the Ecosystem
 
-- **`style-mcp`** owns brand voice, tone, and linguistic style for Human, an Education Collective
+- **`style-mcp`** owns a brand's voice, tone, and linguistic style
 - **`mcp-humanizer`** owns the general-purpose "write like a human" ruleset: detector-aware patterns that apply regardless of brand
 - When producing branded content, Claude should call **both** servers: `style-mcp` for voice/tone, `mcp-humanizer` for naturalness
 
@@ -98,4 +98,4 @@ None. This is a public read-only MCP. Data updates flow via `git push` to the so
 
 - Content profiles may expand beyond the initial four types (academic, marketing, tech, prose)
 - Anti-patterns collection grows by editing `data/anti_patterns.json` in this repo and pushing; the host then restarts the container, which pulls the latest data on entrypoint
-- DNS rebinding protection is currently disabled for cloudflared compatibility; tightening to a `Host` allowlist is a deferred follow-up (see `src/server.py`)
+- DNS rebinding protection is currently disabled for cloudflared compatibility; tightening to a `Host` allowlist is a deferred follow-up (see `humanizer_mcp/server.py`)

@@ -1,4 +1,4 @@
-from src.checker.phrases import find_phrases, find_flagged_terms
+from humanizer_mcp.checker.phrases import find_phrases, find_flagged_terms
 
 
 def test_find_phrases_boundary_match():

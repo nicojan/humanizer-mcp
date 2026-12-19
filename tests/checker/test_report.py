@@ -1,4 +1,4 @@
-from src.checker.report import assemble_report
+from humanizer_mcp.checker.report import assemble_report
 
 
 def test_prohibitions_clear_true_when_no_hard():

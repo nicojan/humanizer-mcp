@@ -3,7 +3,7 @@
 import re
 import statistics
 
-from src.checker.segment import split_sentences
+from humanizer_mcp.checker.segment import split_sentences
 
 _PARA_SPLIT = re.compile(r"\n\s*\n")
 

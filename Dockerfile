@@ -7,7 +7,7 @@ WORKDIR /app
 COPY requirements.txt requirements.lock ./
 RUN pip install --no-cache-dir -r requirements.lock
 
-COPY src/ ./src/
+COPY humanizer_mcp/ ./humanizer_mcp/
 COPY data/ ./data-defaults/
 COPY entrypoint.sh .
 RUN chmod +x entrypoint.sh
@@ -16,19 +16,23 @@ RUN chmod +x entrypoint.sh
 # Docker mounts a fresh named volume at this path, the volume-populate
 # step carries over the directory's UID/GID/mode. Without this line,
 # a fresh volume's root dir is owned root:root mode 755 and the non-root
-# container user (1026:100) cannot write to it, so the entrypoint's
+# container user (app, uid 10001) cannot write to it, so the entrypoint's
 # first-run clone fails with "Permission denied" and the container goes
 # into a restart loop.
-RUN mkdir -p /app/data && chown 1026:100 /app/data
+RUN useradd --system --uid 10001 --home-dir /tmp --shell /usr/sbin/nologin app \
+    && mkdir -p /app/data && chown app /app/data
 
-# CRITICAL: Set PYTHONPATH so 'from src.xxx import yyy' resolves correctly.
-# Without this, Python adds /app/src/ to the path (the script's directory),
-# not /app/, causing ModuleNotFoundError on all src.* imports.
+# CRITICAL: Set PYTHONPATH so 'from humanizer_mcp.xxx import yyy' resolves
+# correctly. The package is not pip-installed in the image; the entrypoint runs
+# `python -m humanizer_mcp.server`, which needs /app on the path.
 ENV PYTHONPATH=/app
+# The synced volume is the data source in the container; name it explicitly so
+# no other data directory (such as package data) can take precedence.
+ENV HUMANIZER_DATA_DIR=/app/data
 ENV GIT_AUTHOR_NAME=mcp-humanizer
 ENV GIT_AUTHOR_EMAIL=mcp-humanizer@human.local
 
-USER 1026:100
+USER app
 
 EXPOSE 8016
 

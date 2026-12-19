@@ -1,4 +1,4 @@
-from src.checker.structures import find_regex_structures, find_heuristic_structures
+from humanizer_mcp.checker.structures import find_regex_structures, find_heuristic_structures
 
 NEG_PARALLEL = {
     "id": "BS-006",

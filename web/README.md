@@ -1,6 +1,6 @@
 # web/ : client-side checker (browser port)
 
-A TypeScript port of the deterministic checker in `../src/checker/`, compiled to
+A TypeScript port of the deterministic checker in `../humanizer_mcp/checker/`, compiled to
 run entirely in the browser. It powers the live demo (`../index.html`): edit
 text and every AI-writing tell the rules can catch is flagged on each keystroke,
 with no server and no network.
@@ -23,7 +23,7 @@ Rubric cases are in the battery too. Each battery entry carries a `rubric` (`sho
 
 The AR-002 port (closed fences, inline backtick spans, the command-flag rule, the structural-line skip) has cases for each edge, including the Python line-splitting semantics: `str.splitlines` breaks on `\n`, `\r\n`, `\r`, `\v`, `\f`, U+001C to U+001E, U+0085, U+2028 and U+2029, and a closer line is stripped of spaces only, so a closer followed by a tab, or terminated by U+2028, does not close its fence.
 
-The same run also dumps the flattened rule data (`src/data.json`) straight from
+The same run also dumps the flattened rule data (`humanizer_mcp/data.json`) straight from
 the server's loaders, so the port consumes the identical banned phrases, flagged
 terms, and structure patterns. There is no second copy of the rules to drift.
 
@@ -31,12 +31,12 @@ terms, and structure patterns. There is no second copy of the rules to drift.
 
 | File | Role |
 |---|---|
-| `src/checker.ts` | the port (detectors + `runChecks`) |
-| `src/data.json` | flattened rule data, dumped from the server loaders (the self-review rubric as objects, without the maintainer-only `history`) |
+| `humanizer_mcp/checker.ts` | the port (detectors + `runChecks`) |
+| `humanizer_mcp/data.json` | flattened rule data, dumped from the server loaders (the self-review rubric as objects, without the maintainer-only `history`) |
 | `ui-template.html` | the demo page (UI and styles), with placeholders for the bundle and fonts |
 | `fonts-embed.css` | IBM Plex Serif/Mono, base64-embedded so the page needs no font CDN |
 | `build.mjs` | bundles the port and inlines it and the fonts into `../index.html` |
-| `dump.py` | regenerates `src/data.json` and `golden.json` from the Python checker |
+| `dump.py` | regenerates `humanizer_mcp/data.json` and `golden.json` from the Python checker |
 | `parity.mjs` | runs the port over `golden.json` and diffs against the server |
 | `golden.json` | parity ground truth |
 

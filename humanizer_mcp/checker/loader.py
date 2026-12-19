@@ -4,7 +4,7 @@ checker package that knows the on-disk data shapes; detectors stay pure."""
 import hashlib
 import logging
 
-from src.storage.json_store import load_json
+from humanizer_mcp.storage.json_store import load_json
 
 logger = logging.getLogger(__name__)
 
@@ -68,7 +68,7 @@ def load_flagged_terms() -> list[dict]:
 
 def load_credibility_insistence() -> dict:
     """The credibility-insistence density config (token set + thresholds).
-    Consumed by src.checker.insistence; kept in lexical_patterns so the data
+    Consumed by humanizer_mcp.checker.insistence; kept in lexical_patterns so the data
     file and the detector cannot drift."""
     return load_json("lexical_patterns.json").get("credibility_insistence", {})
 
@@ -182,7 +182,7 @@ def _validated_rubric_item(item: object, index: int) -> dict:
 def load_document_budgets() -> tuple[dict[str, int], dict[str, str]]:
     """(budget per rule id, name per rule id) for structures that carry a
     `document_budget`. A shape is budgeted when repetition is the tell and one
-    instance is ordinary writing. See src/checker/budgets.py."""
+    instance is ordinary writing. See humanizer_mcp/checker/budgets.py."""
     data = load_json("banned_structures.json")
     budgets: dict[str, int] = {}
     names: dict[str, str] = {}
@@ -198,7 +198,7 @@ def load_budget_only_ids() -> frozenset[str]:
     """Budgeted structures whose single instances are not reported. For a shape
     that is ordinary writing once and a tic only as a refrain ('I get my Fridays
     back'), an instance finding would be a false positive by construction; only
-    the document_budget overrun is. See src/checker/budgets.py."""
+    the document_budget overrun is. See humanizer_mcp/checker/budgets.py."""
     data = load_json("banned_structures.json")
     return frozenset(
         s["id"]

@@ -5,7 +5,7 @@
 
 Dev-only. Writes to eval/fpcorpus/longform/, which is gitignored: the corpus is
 5.5MB of public-domain text that the repo does not need to own. eval/ never
-reaches the Docker image (the Dockerfile copies only src/ and data/).
+reaches the Docker image (the Dockerfile copies only humanizer_mcp/ and data/).
 
 A checksum mismatch is reported loudly and exits non-zero, but no test depends
 on the corpus being present. See eval/fpcorpus/SOURCES.md.

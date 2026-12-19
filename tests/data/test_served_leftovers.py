@@ -10,7 +10,7 @@ removal list cannot.
 import json
 import re
 
-from src.storage.json_store import load_json
+from humanizer_mcp.storage.json_store import load_json
 from tests.checker.test_rubric import outside_quotes
 from tests.data.test_guide_consistency import fires, served_texts
 
@@ -47,7 +47,7 @@ def test_perplexity_is_described_with_a_plain_example():
 
 
 def test_durable_signal_item_asks_for_no_surprising_words():
-    from src.checker.loader import load_self_review
+    from humanizer_mcp.checker.loader import load_self_review
 
     item = next(i for i in load_self_review() if i["id"] == "durable_signal")
     assert "unpredictab" not in item["detail"].lower()
@@ -106,7 +106,7 @@ def test_no_served_string_puts_the_plainness_pass_last():
 
 
 def test_plainness_rubric_item_matches_phase_10():
-    from src.checker.loader import load_self_review
+    from humanizer_mcp.checker.loader import load_self_review
 
     item = next(i for i in load_self_review() if i["id"] == "plainness")
     assert len(item["short"]) <= 200 and item["short"][-1] in ".!?"

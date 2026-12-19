@@ -1,6 +1,25 @@
 # mcp-humanizer
 
-MCP server providing psycholinguistic, lexical, structural, and discourse-level rules for producing naturally human-sounding written content. Part of the **Human, an Education Collective** MCP ecosystem.
+MCP server providing psycholinguistic, lexical, structural, and discourse-level rules for producing naturally human-sounding written content.
+
+## Install
+
+You need [uv](https://docs.astral.sh/uv/) first. Nothing else: no clone, no Python setup, no data directory. Claude Code starts the server itself over stdio, from a commit you pin. Add this to your project's `.mcp.json` (or to your Claude Code settings), with a full 40-character commit SHA from this repo:
+
+```json
+{
+  "mcpServers": {
+    "humanizer": {
+      "command": "uvx",
+      "args": ["--python", "3.12", "--from", "git+https://github.com/nicojan/humanizer-mcp@<commit-sha>", "humanizer-mcp"]
+    }
+  }
+}
+```
+
+Keep `--python 3.12`. Without it uv picks the newest Python on your machine, and where `pydantic-core` has no prebuilt wheel for that Python the install falls back to a Rust source build and fails. Every runtime dependency is pinned to an exact version, so a given commit installs the same packages every time. On an M-series Mac with nothing cached, the first launch from a built wheel took about 9 seconds, Python 3.12 download included (measured 2026-12-19). A launch from a git commit also pays for the clone and the build.
+
+What it does once connected: the server's instructions ask Claude to run a check-and-fix loop on prose it writes. Claude drafts, calls `humanizer_check_text`, fixes what it flags, and checks again. The server only reads its own rule files and analyzes the text it is sent. It stores nothing, and the server itself makes no network calls.
 
 ## Demo
 
@@ -40,11 +59,11 @@ This is a **public read-only** MCP. There are no runtime write tools. Data updat
 
 **Checker (1):** `humanizer_check_text` runs a deterministic compliance check. Hard violations (block `prohibitions_clear`): em-dashes, stacked punctuation, banned phrases. Clearable findings (`must_clear`): comma splices and other punctuation issues, flagged terms, sentence-level banned structures (the `BS-*` regex/heuristic tells), document-level budget overruns for structures that are ordinary once and a tic three times, rule-of-three density, cross-section uniformity, and reality-assertion (credibility) density. An optional `content_type` of `'label'` or `'notes'` tunes the report for headings, worksheet cells and other short-form copy: sentence-length numbers are reported under `metrics` and are never findings, and segment-uniformity is not reported as a finding, since sentence-length variance is undefined at that length; every other layer still runs. The report's `manual_review` carries one short line per self-review item for the content type; pass `rubric="full"` on the last check of the assembled document for each item's full text. Read-only with respect to server state: it analyzes the supplied text and returns a findings report; it does not rewrite or store anything.
 
-## Quick Start
+## Run over HTTP (a container or a host)
 
 ```bash
 pip install -r requirements.lock
-PORT=8016 python src/server.py
+PORT=8016 PUBLIC_HOST=your.domain python -m humanizer_mcp.server --transport http
 ```
 
 ## Running the checker locally
@@ -52,7 +71,7 @@ PORT=8016 python src/server.py
 The rule files load from the repo's `data/` automatically when `/app/data` (the container path) doesn't exist, so a local checkout needs no setup. Set `HUMANIZER_DATA_DIR` only to point at a different data directory.
 
 ```bash
-PYTHONPATH=. python -c "from src.checker import run_checks; import json; print(json.dumps(run_checks('Your draft here.'), indent=2))"
+PYTHONPATH=. python -c "from humanizer_mcp.checker import run_checks; import json; print(json.dumps(run_checks('Your draft here.'), indent=2))"
 ```
 
 ## Regenerating the lock file
@@ -64,6 +83,8 @@ Recommended (`uv` handles the Python version explicitly):
 ```bash
 uv pip compile --python-version 3.12 requirements.txt -o requirements.lock
 ```
+
+Then regenerate the pinned closure in `pyproject.toml` with `uv pip compile pyproject.toml --universal --python-version 3.12 --no-header --no-annotate -c requirements.lock`; `tests/test_packaging.py` fails when the two disagree.
 
 Alternative (`pip-tools`, which must run inside a Python 3.12 environment):
 

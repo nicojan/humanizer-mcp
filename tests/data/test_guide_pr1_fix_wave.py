@@ -8,8 +8,8 @@ guard over served prose, and cross-references that must name the right entry.
 
 import re
 
-from src.checker.loader import load_flagged_terms
-from src.storage.json_store import load_json
+from humanizer_mcp.checker.loader import load_flagged_terms
+from humanizer_mcp.storage.json_store import load_json
 from tests.data.test_guide_consistency import asks_for_beats, fires, served_texts
 
 EM_DASH = "—"

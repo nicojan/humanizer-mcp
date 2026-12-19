@@ -3,7 +3,7 @@ import json
 import pytest
 from pydantic import ValidationError
 
-from src.tools.check import CheckTextInput, check_text_handler
+from humanizer_mcp.tools.check import CheckTextInput, check_text_handler
 
 
 def test_handler_returns_compact_json():

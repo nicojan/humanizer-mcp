@@ -9,7 +9,7 @@ from typing import Literal, Optional
 from mcp.server.fastmcp import FastMCP
 from pydantic import BaseModel, ConfigDict, Field
 
-from src.checker import run_checks
+from humanizer_mcp.checker import run_checks
 
 
 class CheckTextInput(BaseModel):

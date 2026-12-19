@@ -1,6 +1,6 @@
-from src.checker import run_checks
-from src.checker.loader import load_self_review
-from src.checker.rubric import rubric_lines
+from humanizer_mcp.checker import run_checks
+from humanizer_mcp.checker.loader import load_self_review
+from humanizer_mcp.checker.rubric import rubric_lines
 
 
 def _item(item_id: str) -> dict:

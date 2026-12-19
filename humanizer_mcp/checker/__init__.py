@@ -1,9 +1,9 @@
 """Deterministic humanization checker (no LLM, no server-state mutation)."""
 
-from src.checker.budgets import find_budget_overruns
-from src.checker.emdash import find_emdashes
-from src.checker.insistence import find_credibility_insistence
-from src.checker.loader import (
+from humanizer_mcp.checker.budgets import find_budget_overruns
+from humanizer_mcp.checker.emdash import find_emdashes
+from humanizer_mcp.checker.insistence import find_credibility_insistence
+from humanizer_mcp.checker.loader import (
     load_budget_only_ids,
     load_credibility_insistence,
     load_document_budgets,
@@ -12,22 +12,22 @@ from src.checker.loader import (
     load_regex_structures,
     load_terms_of_art,
 )
-from src.checker.metrics import (
+from humanizer_mcp.checker.metrics import (
     length_metrics_apply,
     list_measures_apply,
     segment_uniformity,
     sentence_length_stats,
 )
-from src.checker.phrases import find_flagged_terms, find_phrases
-from src.checker.punctuation import find_comma_splices, find_stacked_marks, find_unterminated
-from src.checker.report import assemble_report
-from src.checker.rubric import RubricMode, rubric_lines
-from src.checker.structures import (
+from humanizer_mcp.checker.phrases import find_flagged_terms, find_phrases
+from humanizer_mcp.checker.punctuation import find_comma_splices, find_stacked_marks, find_unterminated
+from humanizer_mcp.checker.report import assemble_report
+from humanizer_mcp.checker.rubric import RubricMode, rubric_lines
+from humanizer_mcp.checker.structures import (
     find_heuristic_structures,
     find_regex_structures,
     find_rule_of_three_density,
 )
-from src.checker.util import excerpt
+from humanizer_mcp.checker.util import excerpt
 
 
 def run_checks(

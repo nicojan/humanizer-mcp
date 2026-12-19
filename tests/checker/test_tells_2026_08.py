@@ -17,8 +17,8 @@ allow-lists rather than a bare word flag (BS-033), verb+object allow-lists
 
 import pytest
 
-from src.checker.loader import load_regex_structures
-from src.checker.structures import find_regex_structures
+from humanizer_mcp.checker.loader import load_regex_structures
+from humanizer_mcp.checker.structures import find_regex_structures
 
 IDS = ["BS-031", "BS-032", "BS-033", "BS-034", "BS-035", "BS-036", "BS-037"]
 

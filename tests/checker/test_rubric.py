@@ -10,12 +10,12 @@ import re
 
 import pytest
 
-from src.checker import run_checks
-from src.checker.loader import load_self_review, load_self_review_strict
-from src.checker.report import _MANUAL_REVIEW, _NEXT_ACTION, assemble_report
-from src.checker.rubric import rubric_lines
-from src.content_types import CONTENT_TYPE_ALIASES, canonical_content_type
-from src.tools.check import check_text_handler
+from humanizer_mcp.checker import run_checks
+from humanizer_mcp.checker.loader import load_self_review, load_self_review_strict
+from humanizer_mcp.checker.report import _MANUAL_REVIEW, _NEXT_ACTION, assemble_report
+from humanizer_mcp.checker.rubric import rubric_lines
+from humanizer_mcp.content_types import CONTENT_TYPE_ALIASES, canonical_content_type
+from humanizer_mcp.tools.check import check_text_handler
 from tests.data.test_guide_consistency import _QUOTE_PATTERNS, fires
 
 EM_DASH = "—"

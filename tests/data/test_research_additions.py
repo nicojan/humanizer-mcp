@@ -2,7 +2,7 @@
 research-backed caveats. Data invariants only — behavior is covered in
 tests/checker/test_research_lexical_structures.py."""
 
-from src.storage.json_store import load_json
+from humanizer_mcp.storage.json_store import load_json
 
 
 def test_new_antipatterns_present():

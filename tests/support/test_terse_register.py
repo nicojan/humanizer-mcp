@@ -26,9 +26,9 @@ from collections import Counter
 
 import pytest
 
-from src.checker import run_checks
-from src.checker.loader import load_regex_structures
-from src.checker.structures import find_regex_structures
+from humanizer_mcp.checker import run_checks
+from humanizer_mcp.checker.loader import load_regex_structures
+from humanizer_mcp.checker.structures import find_regex_structures
 from tests.support.fp_corpus import assert_terse_clear, terse_files, terse_lines
 
 # The rejected BS-065 draft, kept as this set's control. It is NOT a rule.

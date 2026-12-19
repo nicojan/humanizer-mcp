@@ -2,7 +2,7 @@ import re
 
 import pytest
 
-from src.checker.emdash import find_emdashes
+from humanizer_mcp.checker.emdash import find_emdashes
 
 
 def test_emdash_unicode_detected():

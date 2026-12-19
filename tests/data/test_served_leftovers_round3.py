@@ -13,7 +13,7 @@ import re
 
 import pytest
 
-from src.storage.json_store import load_json
+from humanizer_mcp.storage.json_store import load_json
 from tests.data import test_guide_consistency as guide_consistency
 from tests.data.test_guide_consistency import served_texts
 
@@ -87,7 +87,7 @@ def test_quota_sweeps_catch_a_planted_fstring_quota():
         [("p", "Rewrite at least several of them per paragraph.")]
     )
     found, unresolved = guide_consistency.code_texts_in_source(
-        PLANTED_FSTRING_SOURCE, "src/checker/planted.py"
+        PLANTED_FSTRING_SOURCE, "humanizer_mcp/checker/planted.py"
     )
     assert unresolved == []
     assert len(found) == 2
@@ -102,7 +102,7 @@ def test_widened_quota_patterns_match_digits():
 
 
 def test_at_least_sweep_reaches_a_planted_code_string(monkeypatch):
-    path = "src/checker/planted.py:L1:fix"
+    path = "humanizer_mcp/checker/planted.py:L1:fix"
     monkeypatch.setattr(
         guide_consistency,
         "checker_code_texts",
@@ -360,7 +360,7 @@ def test_enumeration_examples_rank_nothing_and_match_the_new_wording():
     assert "repeat by habit" in ngram and "keep a repeat the content needs" in ngram
 
 
-# Heuristic rules: the live fix text comes from src/checker/structures.py, so
+# Heuristic rules: the live fix text comes from humanizer_mcp/checker/structures.py, so
 # the data entry has to repeat it character for character.
 HEURISTIC_TRIGGERS = {
     "BS-009": "This is slow. This costs money. This hurts users.",
@@ -372,7 +372,7 @@ HEURISTIC_TRIGGERS = {
 
 @pytest.mark.parametrize("sid", sorted(HEURISTIC_TRIGGERS))
 def test_heuristic_data_fix_matches_the_wording_the_checker_serves(sid):
-    from src.checker import run_checks
+    from humanizer_mcp.checker import run_checks
 
     served = [
         f["fix"]

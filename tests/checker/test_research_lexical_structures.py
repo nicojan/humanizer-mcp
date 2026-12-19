@@ -7,7 +7,7 @@ Sources: Kobak et al. (Science Advances 2025) — 'underscore' r=13.8; Juzek & W
 the single most characteristic rhetorical tell of LLM prose (Dead Language Society
 rhetorical analysis, 2025)."""
 
-from src.checker import run_checks
+from humanizer_mcp.checker import run_checks
 
 # --- Group A: lexical additions (underscore / surpass / boast) ---------------
 

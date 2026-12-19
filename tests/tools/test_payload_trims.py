@@ -3,8 +3,8 @@ application_protocol (it has its own tool and its own 'minimum viable'
 contract), pure-exposition `theory` blocks must be stripped like
 `research_basis`, and the load-bearing content_profiles `notes` must survive."""
 
-from src.storage.json_store import load_json
-from src.tools.read import (
+from humanizer_mcp.storage.json_store import load_json
+from humanizer_mcp.tools.read import (
     _strip_meta,
     build_foundation_payload,
     build_guide_payload,

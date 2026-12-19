@@ -1,4 +1,4 @@
-from src.checker.segment import split_sentences
+from humanizer_mcp.checker.segment import split_sentences
 
 
 def test_split_basic():

@@ -4,9 +4,6 @@ services:
     container_name: mcp-humanizer
     restart: unless-stopped
     environment:
-      - PUID=1026
-      - PGID=100
-      - TZ=America/Vancouver
       - PORT=8016
       - HOST=0.0.0.0
       - GIT_AUTHOR_NAME=${GIT_AUTHOR_NAME:-mcp-humanizer}
@@ -24,7 +21,6 @@ services:
     # checked-out ./data here would collide with that git state.
     volumes:
       - mcp-humanizer-data:/app/data
-    user: "1026:100"
     cap_drop:
       - ALL
     security_opt:

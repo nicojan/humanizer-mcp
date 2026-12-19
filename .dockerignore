@@ -1,0 +1,13 @@
+.git
+.venv
+**/__pycache__
+**/*.pyc
+**/.DS_Store
+.pytest_cache
+.superpowers
+.remember
+.claude
+eval
+tests
+docs
+humanizer_mcp/data

@@ -25,16 +25,20 @@ VALID_FILES = [
 
 _CACHE: dict[str, Any] = {}
 
+_PACKAGE_DATA_DIR = Path(__file__).resolve().parents[1] / "data"  # in an installed wheel
 _CONTAINER_DATA_DIR = Path("/app/data")
 _REPO_DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 
 
 def _data_dir() -> Path:
-    """Resolve the data directory. HUMANIZER_DATA_DIR wins when set; otherwise
-    the container path, or the repo's data/ when run outside the container."""
+    """Resolve the data directory. HUMANIZER_DATA_DIR wins when set; then the
+    data shipped inside an installed wheel (uvx); then the container path; then
+    the repo's data/ when run from a checkout."""
     override = os.environ.get("HUMANIZER_DATA_DIR")
     if override:
         return Path(override)
+    if _PACKAGE_DATA_DIR.is_dir():
+        return _PACKAGE_DATA_DIR
     if _CONTAINER_DATA_DIR.is_dir():
         return _CONTAINER_DATA_DIR
     return _REPO_DATA_DIR
@@ -61,14 +65,21 @@ def load_json(filename: str) -> dict[str, Any]:
 
 def init_storage() -> None:
     """Initialize the storage layer. Call once at server startup. Pre-warms
-    the in-memory cache so the first tool call doesn't pay for 8 disk reads."""
-    _data_dir().mkdir(parents=True, exist_ok=True)
+    the in-memory cache so the first tool call doesn't pay for the disk reads.
+    Raises when no data file loads at all: a server with no rules would still
+    answer initialize and list its tools, and look healthy to the client."""
+    data_dir = _data_dir()
+    missing = []
     for name in VALID_FILES:
         try:
             _CACHE[name + ".json"] = _read_from_disk(name + ".json")
         except FileNotFoundError:
-            logger.warning(f"Data file missing at startup: {name}.json")
-    logger.info(f"Storage layer initialized (cached {len(_CACHE)} files)")
+            missing.append(name + ".json")
+    if len(missing) == len(VALID_FILES):
+        raise RuntimeError(f"No data files found in {data_dir}")
+    if missing:
+        logger.error(f"Data files missing at startup in {data_dir}: {', '.join(missing)}")
+    logger.info(f"Storage layer initialized (cached {len(_CACHE)} files from {data_dir})")
 
 
 def _clear_cache_for_tests() -> None:

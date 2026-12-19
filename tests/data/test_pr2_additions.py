@@ -2,8 +2,8 @@
 (AP-032 lexical, AP-033 structural), the credibility_insistence lexical block,
 and the abstraction-as-agent manual_review line."""
 
-from src.checker import run_checks
-from src.storage.json_store import load_json
+from humanizer_mcp.checker import run_checks
+from humanizer_mcp.storage.json_store import load_json
 
 
 def test_new_banned_structures_present_and_valid():

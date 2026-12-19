@@ -1,5 +1,11 @@
-"""mcp-humanizer server entry point."""
+"""mcp-humanizer server entry point.
 
+`humanizer-mcp` (the console script) runs over stdio, which is how a local
+install through uvx is launched. The Docker image runs
+`python -m humanizer_mcp.server --transport http` (Streamable HTTP via uvicorn).
+Importing this module builds nothing: `create_server()` does the work."""
+
+import argparse
 import logging
 import os
 import sys
@@ -7,17 +13,19 @@ import sys
 from mcp.server.fastmcp import FastMCP
 from mcp.server.transport_security import TransportSecuritySettings
 
-from src.checker.loader import check_self_review_at_startup
-from src.middleware import CFConnectingIPLogMiddleware
-from src.storage.json_store import init_storage
-from src.tools.check import register_check_tools
-from src.tools.read import register_read_tools
+from humanizer_mcp.checker.loader import check_self_review_at_startup
+from humanizer_mcp.middleware import CFConnectingIPLogMiddleware
+from humanizer_mcp.storage.json_store import init_storage
+from humanizer_mcp.tools.check import register_check_tools
+from humanizer_mcp.tools.read import register_read_tools
 
 PORT = int(os.environ.get("PORT", "8016"))
 HOST = os.environ.get("HOST", "0.0.0.0")
+
 # Public hostname this server is served under, used for DNS-rebinding
-# protection. Set PUBLIC_HOST to your own domain when deploying behind a
-# reverse proxy or tunnel; the localhost entries cover local development.
+# protection in HTTP mode. Set PUBLIC_HOST to your own domain when deploying
+# behind a reverse proxy or tunnel; the localhost entries cover local
+# development. Stdio mode (the default) does not use it.
 PUBLIC_HOST = os.environ.get("PUBLIC_HOST", "mcp-humanizer.example.com")
 ALLOWED_HOSTS = [PUBLIC_HOST, f"localhost:{PORT}", f"127.0.0.1:{PORT}"]
 
@@ -51,31 +59,37 @@ SERVER_INSTRUCTIONS = (
     "loop catches them."
 )
 
-mcp = FastMCP(
-    "humanizer_mcp",
-    instructions=SERVER_INSTRUCTIONS,
-    transport_security=TransportSecuritySettings(
-        enable_dns_rebinding_protection=True,
-        allowed_hosts=ALLOWED_HOSTS,
-    ),
-)
 
-logger.info("Initializing storage layer")
-init_storage()
+def create_server() -> FastMCP:
+    """Build the server: load the data, validate the rubric, register tools."""
+    mcp = FastMCP(
+        "humanizer_mcp",
+        instructions=SERVER_INSTRUCTIONS,
+        transport_security=TransportSecuritySettings(
+            enable_dns_rebinding_protection=True,
+            allowed_hosts=ALLOWED_HOSTS,
+        ),
+    )
 
-check_self_review_at_startup()
+    logger.info("Initializing storage layer")
+    init_storage()
 
-logger.info("Registering read tools")
-register_read_tools(mcp)
+    check_self_review_at_startup()
 
-logger.info("Registering check tools")
-register_check_tools(mcp)
+    logger.info("Registering read tools")
+    register_read_tools(mcp)
 
-if __name__ == "__main__":
+    logger.info("Registering check tools")
+    register_check_tools(mcp)
+    return mcp
+
+
+def _run_http(mcp: FastMCP) -> None:
     import uvicorn
+
     logger.info(f"Starting mcp-humanizer on {HOST}:{PORT}")
     # CRITICAL: Use uvicorn.run() with the ASGI app directly.
-    # Do NOT use mcp.run(), which ignores HOST/PORT env vars and
+    # Do NOT use mcp.run() for HTTP, which ignores HOST/PORT env vars and
     # defaults to 127.0.0.1:8000, unreachable from outside the container.
     app = CFConnectingIPLogMiddleware(mcp.streamable_http_app())
     # Trust X-Forwarded-Proto from a TLS-terminating reverse proxy bound to
@@ -83,3 +97,21 @@ if __name__ == "__main__":
     # clients to http://. Safe only when the proxy is the sole path to this
     # port; do not set this if the port is reachable directly.
     uvicorn.run(app, host=HOST, port=PORT, proxy_headers=True, forwarded_allow_ips="*")
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Console script entry point. Defaults to stdio; `--transport http` serves
+    Streamable HTTP on HOST:PORT."""
+    parser = argparse.ArgumentParser(prog="humanizer-mcp", description=__doc__.splitlines()[0])
+    parser.add_argument("--transport", choices=["stdio", "http"], default="stdio")
+    args = parser.parse_args(argv)
+    mcp = create_server()
+    if args.transport == "http":
+        _run_http(mcp)
+    else:
+        # stdout carries the MCP frames; logging goes to stderr (basicConfig above).
+        mcp.run(transport="stdio")
+
+
+if __name__ == "__main__":
+    main()

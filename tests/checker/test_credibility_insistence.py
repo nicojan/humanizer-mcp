@@ -4,9 +4,9 @@ defensive credibility hedge; the DENSITY of the token set is the signal, not any
 single use. Surfaced as must_clear, never hard. Exclusions keep legitimate uses
 (real-time, real estate, quoted text, one sentence-initial 'actually') quiet."""
 
-from src.checker import run_checks
-from src.checker.insistence import find_credibility_insistence
-from src.checker.loader import load_credibility_insistence
+from humanizer_mcp.checker import run_checks
+from humanizer_mcp.checker.insistence import find_credibility_insistence
+from humanizer_mcp.checker.loader import load_credibility_insistence
 
 CONFIG = load_credibility_insistence()
 
