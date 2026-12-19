@@ -89,7 +89,7 @@ def test_tier2_files_match_the_recorded_manifest():
 
 @pytest.mark.skipif(not fp_corpus.tier2_available(), reason="Tier 2 corpus not fetched")
 def test_tier2_sweep_reproduces_the_recorded_sentence_count():
-    from src.checker.segment import split_sentences
+    from humanizer_mcp.checker.segment import split_sentences
 
     total = sum(
         len(split_sentences(p.read_text(encoding="utf-8")))

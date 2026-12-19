@@ -1,4 +1,4 @@
-from src.checker.loader import load_hard_phrases, load_regex_structures, load_flagged_terms
+from humanizer_mcp.checker.loader import load_hard_phrases, load_regex_structures, load_flagged_terms
 
 
 def test_hard_phrases_include_didactic_disclaimer():
@@ -41,8 +41,8 @@ import logging
 
 import pytest
 
-from src.checker import loader
-from src.checker.loader import (
+from humanizer_mcp.checker import loader
+from humanizer_mcp.checker.loader import (
     check_self_review_at_startup,
     load_self_review,
     load_self_review_strict,
@@ -80,7 +80,7 @@ def test_legacy_string_items_are_served_as_all_scoped_objects(monkeypatch):
 def test_malformed_items_are_skipped_with_a_warning_and_the_rest_served(monkeypatch, caplog):
     missing_applies = {k: v for k, v in _GOOD.items() if k != "applies_to"}
     _serve_items(monkeypatch, [missing_applies, 42, _GOOD])
-    with caplog.at_level(logging.WARNING, logger="src.checker.loader"):
+    with caplog.at_level(logging.WARNING, logger="humanizer_mcp.checker.loader"):
         items = load_self_review()
     assert [i["id"] for i in items] == ["good_item"]
     assert len([r for r in caplog.records if r.levelno == logging.WARNING]) == 2
@@ -101,7 +101,7 @@ def test_shipped_self_review_data_passes_the_strict_validator():
 
 def test_startup_check_logs_the_result_and_never_raises(monkeypatch, caplog):
     _serve_items(monkeypatch, ["old line", {"id": "x"}, _GOOD])
-    with caplog.at_level(logging.INFO, logger="src.checker.loader"):
+    with caplog.at_level(logging.INFO, logger="humanizer_mcp.checker.loader"):
         count = check_self_review_at_startup()
     assert count == 2
     assert any("self_review" in r.getMessage() and "2" in r.getMessage() for r in caplog.records)
@@ -127,7 +127,7 @@ def _serve_container(monkeypatch, data):
 )
 def test_startup_check_never_raises_on_a_broken_container(monkeypatch, caplog, data):
     _serve_container(monkeypatch, data)
-    with caplog.at_level(logging.ERROR, logger="src.checker.loader"):
+    with caplog.at_level(logging.ERROR, logger="humanizer_mcp.checker.loader"):
         assert check_self_review_at_startup() == 0
     assert any(r.levelno == logging.ERROR and "self_review" in r.getMessage() for r in caplog.records)
 
@@ -140,7 +140,7 @@ def test_a_broken_container_is_an_error_not_a_list_of_characters(monkeypatch):
 
 def test_startup_check_warns_when_legacy_string_items_are_mapped(monkeypatch, caplog):
     _serve_items(monkeypatch, ["old line", "older line", _GOOD])
-    with caplog.at_level(logging.WARNING, logger="src.checker.loader"):
+    with caplog.at_level(logging.WARNING, logger="humanizer_mcp.checker.loader"):
         assert check_self_review_at_startup() == 3
     warnings = [r.getMessage() for r in caplog.records if r.levelno == logging.WARNING]
     assert any("legacy" in m and "2" in m for m in warnings)

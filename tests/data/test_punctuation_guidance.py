@@ -3,7 +3,7 @@ mode, and AR-003 must name the comma splice as a checked error. These tests
 pin the guidance wording so the rule text and the mechanical checker stay in
 agreement."""
 
-from src.storage.json_store import load_json
+from humanizer_mcp.storage.json_store import load_json
 
 
 def _rule(foundation: dict, rule_id: str) -> dict:

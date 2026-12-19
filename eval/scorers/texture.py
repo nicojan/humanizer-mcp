@@ -8,7 +8,7 @@ import re
 import statistics
 from collections import Counter
 
-from src.checker.segment import split_sentences
+from humanizer_mcp.checker.segment import split_sentences
 
 _WORD = re.compile(r"[A-Za-z']+")
 

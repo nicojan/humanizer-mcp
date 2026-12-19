@@ -17,9 +17,9 @@ import re
 
 import pytest
 
-from src.checker import run_checks
-from src.checker.loader import load_budget_only_ids, load_regex_structures
-from src.checker.structures import find_regex_structures
+from humanizer_mcp.checker import run_checks
+from humanizer_mcp.checker.loader import load_budget_only_ids, load_regex_structures
+from humanizer_mcp.checker.structures import find_regex_structures
 from tests.support.fp_corpus import (
     assert_tier1_clear,
     rate_per_10k,

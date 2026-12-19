@@ -75,4 +75,4 @@ if [ -d "$DATA_DIR/.git" ]; then
   cd /app
 fi
 
-exec python src/server.py
+exec python -m humanizer_mcp.server --transport http

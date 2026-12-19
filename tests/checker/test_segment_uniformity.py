@@ -5,8 +5,8 @@ flag conservatively: only when there are >=3 multi-sentence segments AND each is
 internally flat AND their mean sentence lengths barely differ. Surfaced as a
 must_clear ('rewrite or justify'), mirroring the burstiness check."""
 
-from src.checker import run_checks
-from src.checker.metrics import segment_uniformity
+from humanizer_mcp.checker import run_checks
+from humanizer_mcp.checker.metrics import segment_uniformity
 
 # Three paragraphs, each four near-identical-length SVO sentences: a flat
 # fingerprint held across all segments.

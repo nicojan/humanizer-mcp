@@ -17,7 +17,7 @@ os.environ.setdefault(
     str(Path(__file__).resolve().parents[2] / "data"),
 )
 
-from src.checker import run_checks  # noqa: E402  (env must be set before first data load)
+from humanizer_mcp.checker import run_checks  # noqa: E402  (env must be set before first data load)
 
 HARD_WEIGHT = 3
 MUST_WEIGHT = 1

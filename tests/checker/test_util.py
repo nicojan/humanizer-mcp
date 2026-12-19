@@ -1,4 +1,4 @@
-from src.checker.util import excerpt
+from humanizer_mcp.checker.util import excerpt
 
 
 def test_excerpt_trims_and_ellipsizes():

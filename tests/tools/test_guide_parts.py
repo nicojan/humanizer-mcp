@@ -11,7 +11,7 @@ import json
 
 import pytest
 
-from src.tools.read import GUIDE_PARTS, build_guide_part, build_guide_payload
+from humanizer_mcp.tools.read import GUIDE_PARTS, build_guide_part, build_guide_payload
 
 # Under a 25k-token cap even at a dense 3 characters a token.
 MAX_PART_CHARS = 75_000

@@ -1,4 +1,4 @@
-from src.tools.read import build_guide_payload
+from humanizer_mcp.tools.read import build_guide_payload
 
 
 def test_guide_payload_phase_zero_is_prohibitions():

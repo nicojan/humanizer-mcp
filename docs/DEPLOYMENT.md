@@ -18,7 +18,7 @@ The container is configured entirely through environment variables:
 | `GITHUB_REPO` | Repo the entrypoint pulls `data/` from | none |
 
 Set `PUBLIC_HOST` to the hostname you serve the MCP under. The allowlist in
-`src/server.py` combines it with the localhost entries, so a mismatch returns
+`humanizer_mcp/server.py` combines it with the localhost entries, so a mismatch returns
 `421` on every request. If `GITHUB_TOKEN` and `GITHUB_REPO` are unset, the
 container simply serves the `data/` baked into the image.
 

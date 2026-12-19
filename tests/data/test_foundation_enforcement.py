@@ -1,4 +1,4 @@
-from src.storage.json_store import load_json
+from humanizer_mcp.storage.json_store import load_json
 
 
 def test_enforcement_block_present():

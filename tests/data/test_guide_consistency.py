@@ -21,10 +21,10 @@ from typing import Any, Iterator
 
 import pytest
 
-from src.checker import run_checks
-from src.checker.loader import load_flagged_terms, load_self_review
-from src.storage.json_store import load_json
-from src.tools.read import build_guide_payload
+from humanizer_mcp.checker import run_checks
+from humanizer_mcp.checker.loader import load_flagged_terms, load_self_review
+from humanizer_mcp.storage.json_store import load_json
+from humanizer_mcp.tools.read import build_guide_payload
 
 CONTENT_TYPES: tuple[str, ...] = (
     "academic",
@@ -268,7 +268,7 @@ def banned_fix_texts(data: dict | None = None) -> list[tuple[str, str]]:
     ]
 
 
-# Dict keys in src/checker whose string value is prose the report serves to the
+# Dict keys in humanizer_mcp/checker whose string value is prose the report serves to the
 # calling model. Identifier keys (type, id, rule, name, confidence, phrase,
 # term, dominant_token, excerpt) are not prose and stay out. `short` and the
 # loader's `detail` only echo data the walks above already cover.
@@ -287,7 +287,7 @@ ECHO_ONLY_CODE_MODULES: frozenset[str] = frozenset({"loader.py"})
 # number-like tokens that no rule reads
 # (test_checker_code_text_placeholders_do_not_trip_the_checker).
 CODE_PLACEHOLDERS: dict[str, str] = {"word": "two", "digit": "2"}
-CHECKER_DIR = Path(__file__).resolve().parents[2] / "src" / "checker"
+CHECKER_DIR = Path(__file__).resolve().parents[2] / "humanizer_mcp" / "checker"
 
 
 def _static_text(node: ast.AST, consts: dict[str, str], placeholder: str) -> str | None:
@@ -395,7 +395,7 @@ def _scan_checker() -> tuple[list[tuple[str, str]], list[str]]:
         if path.name in ECHO_ONLY_CODE_MODULES:
             continue
         found, bad = code_texts_in_source(
-            path.read_text(encoding="utf-8"), f"src/checker/{path.name}", path.name
+            path.read_text(encoding="utf-8"), f"humanizer_mcp/checker/{path.name}", path.name
         )
         for item in found:
             seen.setdefault(item)
@@ -404,20 +404,20 @@ def _scan_checker() -> tuple[list[tuple[str, str]], list[str]]:
 
 
 def checker_code_texts() -> list[tuple[str, str]]:
-    """(path, text) for the prose src/checker builds in Python code and puts in
+    """(path, text) for the prose humanizer_mcp/checker builds in Python code and puts in
     a report: every dict value under a SERVED_CODE_KEYS key (a module-level
     string such as `_FIX`, `_NOTE` or `_NEXT_ACTION` is resolved by name and
     reported once per use, at its definition line), plus the string lists in
     SERVED_CODE_MODULES. Read statically with `ast`; the checker is not run.
     An f-string is read under each CODE_PLACEHOLDERS spelling and its paths end
-    `#word` and `#digit`. Path is `src/checker/<module>.py:L<line>:<key>`. An
+    `#word` and `#digit`. Path is `humanizer_mcp/checker/<module>.py:L<line>:<key>`. An
     identical (path, text) pair, as when one constant sits under two keys on
     one line, is kept once."""
     return _scan_checker()[0]
 
 
 def checker_code_unresolved() -> list[str]:
-    """Served-key expressions in src/checker that checker_code_texts could not
+    """Served-key expressions in humanizer_mcp/checker that checker_code_texts could not
     read as text and that are not a data echo. The sweeps are blind to them."""
     return _scan_checker()[1]
 
@@ -426,7 +426,7 @@ def served_texts() -> list[tuple[str, str]]:
     """(path, string) for everything a model reads: the guide for each content
     type, every banned_structures `fix`, the `short` and `detail` of every
     self-review rubric item (`id`, `applies_to` and `history` are not served),
-    and the prose src/checker builds in Python code (`checker_code_texts`: the
+    and the prose humanizer_mcp/checker builds in Python code (`checker_code_texts`: the
     `fix`, `detail`, `note` and `next_action` strings of a report)."""
     texts: list[tuple[str, str]] = [*banned_fix_texts(), *checker_code_texts()]
     for ct in CONTENT_TYPES:
@@ -457,7 +457,7 @@ def _quotes_in(text: str) -> list[str]:
 
 
 def _in_guidance_field(path: str) -> bool:
-    if path.startswith("src/checker/"):
+    if path.startswith("humanizer_mcp/checker/"):
         return True  # every code string is read as an instruction
     keys = re.findall(r"\.([A-Za-z_]+)", path)
     return any(k in GUIDANCE_FIELDS for k in keys)
@@ -583,9 +583,9 @@ def test_checker_code_texts_are_walked():
     paths = [p for p, _ in texts]
     assert len(texts) > 20
     assert len(set(paths)) == len(paths)
-    structures = [p for p, t in texts if p.startswith("src/checker/structures.py") and "rule-of-three tell" in t]
-    emdash = [p for p, _ in texts if p.startswith("src/checker/emdash.py")]
-    report = [p for p, _ in texts if p.startswith("src/checker/report.py")]
+    structures = [p for p, t in texts if p.startswith("humanizer_mcp/checker/structures.py") and "rule-of-three tell" in t]
+    emdash = [p for p, _ in texts if p.startswith("humanizer_mcp/checker/emdash.py")]
+    report = [p for p, _ in texts if p.startswith("humanizer_mcp/checker/report.py")]
     assert structures and emdash and report
     served = {p for p, _ in served_texts()}
     assert set(paths) <= served
@@ -599,12 +599,12 @@ def test_checker_code_text_placeholders_do_not_trip_the_checker():
 
 def test_every_fstring_is_walked_under_a_word_and_a_digit_placeholder():
     source = 'def f(n):\n    return {"fix": f"Cut {n} of them.", "note": "Plain."}\n'
-    found, unresolved = code_texts_in_source(source, "src/checker/x.py")
+    found, unresolved = code_texts_in_source(source, "humanizer_mcp/checker/x.py")
     assert unresolved == []
     assert dict(found) == {
-        "src/checker/x.py:L2:fix#word": "Cut two of them.",
-        "src/checker/x.py:L2:fix#digit": "Cut 2 of them.",
-        "src/checker/x.py:L2:note": "Plain.",
+        "humanizer_mcp/checker/x.py:L2:fix#word": "Cut two of them.",
+        "humanizer_mcp/checker/x.py:L2:fix#digit": "Cut 2 of them.",
+        "humanizer_mcp/checker/x.py:L2:note": "Plain.",
     }
     paths = [p for p, _ in checker_code_texts()]
     assert any(p.endswith("#word") for p in paths) and any(p.endswith("#digit") for p in paths)
@@ -612,12 +612,12 @@ def test_every_fstring_is_walked_under_a_word_and_a_digit_placeholder():
 
 def test_unresolvable_served_expression_is_reported_not_skipped():
     source = 'def f(y):\n    msg = f"x {y}"\n    return {"fix": msg}\n'
-    found, unresolved = code_texts_in_source(source, "src/checker/x.py")
-    assert (found, unresolved) == ([], ["src/checker/x.py:L3:fix"])
+    found, unresolved = code_texts_in_source(source, "humanizer_mcp/checker/x.py")
+    assert (found, unresolved) == ([], ["humanizer_mcp/checker/x.py:L3:fix"])
     module_level = 'msg = f"x {y}"\nout = {"fix": msg}\n'
-    assert code_texts_in_source(module_level, "src/checker/x.py")[1] == []
+    assert code_texts_in_source(module_level, "humanizer_mcp/checker/x.py")[1] == []
     echo = 'def g(s):\n    return [{"fix": s.get("fix", "")}, {"fix": s["fix"]}]\n'
-    assert code_texts_in_source(echo, "src/checker/x.py") == ([], [])
+    assert code_texts_in_source(echo, "humanizer_mcp/checker/x.py") == ([], [])
 
 
 def test_every_served_code_expression_resolves_to_text():
@@ -625,7 +625,7 @@ def test_every_served_code_expression_resolves_to_text():
 
 
 def test_checker_code_texts_raise_no_hard_violation():
-    from src.checker import run_checks
+    from humanizer_mcp.checker import run_checks
 
     bad = [(p, t) for p, t in checker_code_texts() if run_checks(t)["hard_violations"] != []]
     assert bad == []
@@ -737,10 +737,10 @@ REMOVED_PHRASES = (
     "AI tends to present the happy path", "someone who actually uses the product",
     "Instead of 'stakeholder engagement'", "Instead of 'the educational landscape'",
     "Replace generic nouns with specific ones: 'factors' → name the factors;",
-    # The pre-2026-11 rule_of_three_density fix text in src/checker/structures.py
+    # The pre-2026-11 rule_of_three_density fix text in humanizer_mcp/checker/structures.py
     # told the model to change a list's count.
     "drop to two items", "expand to four", "commentary between them",
-    # pre-2026-11 fix texts in src/checker and their data siblings (BS-012,
+    # pre-2026-11 fix texts in humanizer_mcp/checker and their data siblings (BS-012,
     # BS-018, BS-031, AP for BS-031): added an agent, action, relation or
     # specifics the source lacks (AR-001)
     "attach it to a specific action", "(and, but, so)", "name the agent.",
@@ -756,7 +756,7 @@ def removed_phrases_in(texts: list[tuple[str, str]]) -> list[str]:
     return [phrase for phrase in REMOVED_PHRASES if phrase.lower() in blob]
 
 
-# The rule_of_three_density fix text as src/checker/structures.py built it
+# The rule_of_three_density fix text as humanizer_mcp/checker/structures.py built it
 # before 2026-11. No served-text walk could see it, so it contradicted the
 # served rules until a parked-items round caught it by hand.
 OLD_RULE_OF_THREE_FIX = (
@@ -825,7 +825,7 @@ def test_data_sibling_fix_texts_name_only_what_the_source_gives():
 
 
 def test_removed_phrase_sweep_fails_on_the_old_rule_of_three_fix():
-    old = [("src/checker/structures.py:L0:fix", OLD_RULE_OF_THREE_FIX)]
+    old = [("humanizer_mcp/checker/structures.py:L0:fix", OLD_RULE_OF_THREE_FIX)]
     assert removed_phrases_in(old) == [
         "drop to two items", "expand to four", "commentary between them",
     ]
@@ -847,7 +847,7 @@ def test_served_guidance_sets_no_per_unit_quota():
     assert quota_offenders(served_texts()) == []
 
 
-PLANTED_CODE_PATH = "src/checker/planted.py:L1:fix"
+PLANTED_CODE_PATH = "humanizer_mcp/checker/planted.py:L1:fix"
 PLANTED_QUOTA = "Add at least one example per paragraph."
 
 
@@ -1397,8 +1397,8 @@ def server_with_tools():
     """A fresh server with the read and check tools registered."""
     from mcp.server.fastmcp import FastMCP
 
-    from src.tools.check import register_check_tools
-    from src.tools.read import register_read_tools
+    from humanizer_mcp.tools.check import register_check_tools
+    from humanizer_mcp.tools.read import register_read_tools
 
     server = FastMCP("t")
     register_read_tools(server)
@@ -1442,7 +1442,7 @@ def test_get_guide_declares_its_result_size():
 def test_every_page_fits_the_declared_size_and_the_full_guide_does_not():
     """The gate: each page arrives inline in Claude Code, the full guide lands
     in a file. Both sides are measured on the served (compact) JSON."""
-    from src.tools.read import GUIDE_PARTS, _compact_json, build_guide_part
+    from humanizer_mcp.tools.read import GUIDE_PARTS, _compact_json, build_guide_part
 
     limit = 80000
     for ct in (*CONTENT_TYPES, "not-a-type"):
@@ -1572,7 +1572,7 @@ def test_anaphora_detail_does_not_leave_the_pronoun_reading_open():
 
 
 def test_strings_changed_in_the_final_wave_carry_no_contrast_shape():
-    from src.server import SERVER_INSTRUCTIONS
+    from humanizer_mcp.server import SERVER_INSTRUCTIONS
 
     caveat = next(c for c in load_json("caveats.json")["core_caveats"] if c["id"] == "worksheet_cells_hide_semantic_tells")
     ar002 = next(r for r in load_json("foundation.json")["absolute_rules"]["rules"] if r["id"] == "AR-002")

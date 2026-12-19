@@ -1,3 +1,62 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "humanizer-mcp"
+version = "1.0.0"
+description = "An MCP server of rules and a deterministic checker for prose that reads as if a person wrote it"
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+# The whole runtime closure, pinned exactly to the versions requirements.lock
+# (the image) is tested on, so an unchanged commit installs the same packages.
+# Regenerate after changing the lock:
+#   uv pip compile pyproject.toml --universal --python-version 3.12 \
+#     --no-header --no-annotate -c requirements.lock
+# tests/test_packaging.py fails when this list and the lock disagree.
+dependencies = [
+    "annotated-types==0.7.0",
+    "anyio==4.13.0",
+    "attrs==26.1.0",
+    "certifi==2026.4.22",
+    "cffi==2.0.0 ; platform_python_implementation != 'PyPy'",
+    "click==8.3.3",
+    "colorama==0.4.6 ; sys_platform == 'win32'",
+    "cryptography==48.0.0",
+    "h11==0.16.0",
+    "httpcore==1.0.9",
+    "httpx==0.28.1",
+    "httpx-sse==0.4.3",
+    "idna==3.13",
+    "jsonschema==4.26.0",
+    "jsonschema-specifications==2025.9.1",
+    "mcp==1.30.0",
+    "pycparser==3.0 ; implementation_name != 'PyPy' and platform_python_implementation != 'PyPy'",
+    "pydantic==2.13.4",
+    "pydantic-core==2.46.4",
+    "pydantic-settings==2.14.0",
+    "pyjwt==2.12.1",
+    "python-dotenv==1.2.2",
+    "python-multipart==0.0.27",
+    "pywin32==312 ; sys_platform == 'win32'",
+    "referencing==0.37.0",
+    "rpds-py==0.30.0",
+    "sse-starlette==3.4.1",
+    "starlette==1.0.0",
+    "typing-extensions==4.15.0",
+    "typing-inspection==0.4.2",
+    "uvicorn==0.46.0",
+]
+
+[project.scripts]
+humanizer-mcp = "humanizer_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["humanizer_mcp"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"data" = "humanizer_mcp/data"
+
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]

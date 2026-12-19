@@ -26,7 +26,7 @@ Two finding categories:
 
 import re
 
-from src.checker.util import excerpt
+from humanizer_mcp.checker.util import excerpt
 
 # Two adjacent internal-punctuation chars, OR an internal mark followed by
 # a period (',.' ';.' ':.'), OR four-plus periods. Excludes '.,' '.;' '.:'

@@ -9,7 +9,7 @@ said.' are typed dashes and fire."""
 import re
 from bisect import bisect_right
 
-from src.checker.util import excerpt
+from humanizer_mcp.checker.util import excerpt
 
 _EMDASH = re.compile(r"—|-{2,}")
 # A line made only of hyphens, pipes, colons and spaces is markdown structure

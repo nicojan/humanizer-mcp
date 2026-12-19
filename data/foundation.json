@@ -284,7 +284,6 @@
     "call_order": "Call mcp-humanizer LAST, after mcp-writer-for-human has shaped the draft's voice and tone.",
     "upstream": {
       "server": "mcp-writer-for-human",
-      "url": "https://mcp-writer-for-human.forhuman.ca/mcp",
       "role": "Brand voice: tone, word choice, audience, formatting.",
       "relationship": "mcp-writer-for-human rules take precedence for brand voice decisions. mcp-humanizer never overrides brand tone; it only adjusts structural and psycholinguistic texture."
     },

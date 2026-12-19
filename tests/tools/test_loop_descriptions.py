@@ -6,10 +6,10 @@ the closing re-check before it ever sees a report."""
 
 import re
 
-from src.checker.report import _NEXT_ACTION
-from src.server import SERVER_INSTRUCTIONS
-from src.storage.json_store import load_json
-from src.tools.read import build_guide_payload
+from humanizer_mcp.checker.report import _NEXT_ACTION
+from humanizer_mcp.server import SERVER_INSTRUCTIONS
+from humanizer_mcp.storage.json_store import load_json
+from humanizer_mcp.tools.read import build_guide_payload
 from tests.checker.test_rubric import outside_quotes
 from tests.data.test_guide_consistency import fires
 

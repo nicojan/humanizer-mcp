@@ -19,8 +19,8 @@ import pathlib
 
 import pytest
 
-from src.checker.loader import load_flagged_terms, load_regex_structures
-from src.checker.structures import find_regex_structures
+from humanizer_mcp.checker.loader import load_flagged_terms, load_regex_structures
+from humanizer_mcp.checker.structures import find_regex_structures
 from tests.support.fp_corpus import assert_tier1_clear
 
 DATA = pathlib.Path(__file__).resolve().parents[2] / "data"

@@ -1,4 +1,4 @@
-from src.checker.inflect import inflections
+from humanizer_mcp.checker.inflect import inflections
 
 
 def test_inflections_delve():

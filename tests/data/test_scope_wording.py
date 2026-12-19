@@ -1,4 +1,4 @@
-from src.storage.json_store import load_json
+from humanizer_mcp.storage.json_store import load_json
 
 
 def test_uniform_paradox_scoped_to_tier2():

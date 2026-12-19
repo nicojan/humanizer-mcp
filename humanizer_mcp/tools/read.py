@@ -7,8 +7,8 @@ from typing import Any, Literal, Optional
 from mcp.server.fastmcp import FastMCP
 from pydantic import BaseModel, ConfigDict, Field
 
-from src.content_types import CONTENT_TYPE_ALIASES
-from src.storage.json_store import load_json
+from humanizer_mcp.content_types import CONTENT_TYPE_ALIASES
+from humanizer_mcp.storage.json_store import load_json
 
 logger = logging.getLogger(__name__)
 

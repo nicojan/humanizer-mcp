@@ -1,6 +1,6 @@
 import re
 
-from src.checker import run_checks
+from humanizer_mcp.checker import run_checks
 
 
 def test_emdash_blocks_prohibitions():

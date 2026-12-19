@@ -10,8 +10,8 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 os.environ.setdefault("HUMANIZER_DATA_DIR", os.path.join(REPO, "data"))
 
-from src.checker import run_checks
-from src.checker.loader import (
+from humanizer_mcp.checker import run_checks
+from humanizer_mcp.checker.loader import (
     load_credibility_insistence,
     load_flagged_terms,
     load_hard_phrases,

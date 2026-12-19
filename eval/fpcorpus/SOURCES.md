@@ -1,6 +1,6 @@
 # Tier 2 long-form false-positive corpus: provenance manifest
 
-Six public-domain works, **47,088 sentences** by `src.checker.segment.split_sentences`, 5,468,289 normalized characters. Dev-only, like the rest of `eval/`. The `Dockerfile` copies only `src/` and `data/`, so nothing here reaches the deployed image.
+Six public-domain works, **47,088 sentences** by `humanizer_mcp.checker.segment.split_sentences`, 5,468,289 normalized characters. Dev-only, like the rest of `eval/`. The `Dockerfile` copies only `humanizer_mcp/` and `data/`, so nothing here reaches the deployed image.
 
 This corpus exists to falsify rules that `eval/corpus/human` structurally cannot: run-length chains, cross-sentence shapes, paragraph-bounded logic, density measures and document-scoped budgets. The two corpora serve different jobs and are kept in different directories on purpose. See `eval/README.md` and `caveats.short_corpus_cannot_validate_run_detectors`.
 

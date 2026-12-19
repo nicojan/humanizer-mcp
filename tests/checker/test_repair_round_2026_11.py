@@ -25,9 +25,9 @@ from collections.abc import Callable
 
 import pytest
 
-from src.checker import run_checks
-from src.checker.budgets import find_budget_overruns
-from src.checker.loader import (
+from humanizer_mcp.checker import run_checks
+from humanizer_mcp.checker.budgets import find_budget_overruns
+from humanizer_mcp.checker.loader import (
     load_budget_only_ids,
     load_document_budgets,
     load_flagged_terms,
@@ -35,9 +35,9 @@ from src.checker.loader import (
     load_regex_structures,
     load_terms_of_art,
 )
-from src.checker.phrases import find_flagged_terms
-from src.checker.structures import find_regex_structures
-from src.storage.json_store import load_json
+from humanizer_mcp.checker.phrases import find_flagged_terms
+from humanizer_mcp.checker.structures import find_regex_structures
+from humanizer_mcp.storage.json_store import load_json
 from tests.support.fp_corpus import (
     assert_terse_clear,
     assert_tier1_clear,

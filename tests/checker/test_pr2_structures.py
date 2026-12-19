@@ -2,7 +2,7 @@
 All surface as must_clear (checklist), never hard. Each has a positive case and
 false-positive guards."""
 
-from src.checker import run_checks
+from humanizer_mcp.checker import run_checks
 
 
 def _names(r):

@@ -18,9 +18,9 @@ import pathlib
 
 import pytest
 
-from src.checker import run_checks
-from src.checker.loader import load_terms_of_art
-from src.tools.read import _resolve_content_type
+from humanizer_mcp.checker import run_checks
+from humanizer_mcp.checker.loader import load_terms_of_art
+from humanizer_mcp.tools.read import _resolve_content_type
 
 DATA = pathlib.Path(__file__).resolve().parents[2] / "data"
 

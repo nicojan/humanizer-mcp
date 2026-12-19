@@ -7,7 +7,7 @@ change."""
 
 import pytest
 
-from src.checker import run_checks
+from humanizer_mcp.checker import run_checks
 
 
 def _terms(text: str) -> set[str]:

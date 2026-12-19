@@ -1,5 +1,5 @@
-from src.checker import metrics
-from src.checker.metrics import burstiness
+from humanizer_mcp.checker import metrics
+from humanizer_mcp.checker.metrics import burstiness
 
 
 def test_uniform_sentences_flagged():

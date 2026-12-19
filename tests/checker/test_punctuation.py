@@ -1,4 +1,4 @@
-from src.checker.punctuation import (
+from humanizer_mcp.checker.punctuation import (
     find_comma_splices,
     find_stacked_marks,
     find_unterminated,

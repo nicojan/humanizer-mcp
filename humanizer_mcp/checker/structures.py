@@ -3,8 +3,8 @@ gate=checklist). Returns located candidates the LLM must rewrite or justify."""
 
 import re
 
-from src.checker.segment import split_sentences
-from src.checker.util import excerpt
+from humanizer_mcp.checker.segment import split_sentences
+from humanizer_mcp.checker.util import excerpt
 
 _NOMINAL = re.compile(r"\b\w+(?:tion|ment|ance|ence|ity|ness)\s+of\b", re.IGNORECASE)
 _THIS_OPENER = re.compile(r"^(this|these|it)\b", re.IGNORECASE)

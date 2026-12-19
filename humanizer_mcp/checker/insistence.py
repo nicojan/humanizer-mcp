@@ -14,7 +14,7 @@ anything inside quotation marks.
 
 import re
 
-from src.checker.util import excerpt
+from humanizer_mcp.checker.util import excerpt
 
 # Words, keeping hyphenated/apostrophe compounds intact: 'real-time' tokenizes as
 # one token (so it never matches the bare 'real') while 'real' stays 'real'.

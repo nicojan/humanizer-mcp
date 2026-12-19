@@ -1,6 +1,6 @@
 # web/ : client-side checker (browser port)
 
-A TypeScript port of the deterministic checker in `../src/checker/`, compiled to
+A TypeScript port of the deterministic checker in `../humanizer_mcp/checker/`, compiled to
 run entirely in the browser. It powers the live demo (`../index.html`): edit
 text and every AI-writing tell the rules can catch is flagged on each keystroke,
 with no server and no network.

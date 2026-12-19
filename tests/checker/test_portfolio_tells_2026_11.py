@@ -20,8 +20,8 @@ import pathlib
 
 import pytest
 
-from src.checker import run_checks
-from src.checker.loader import load_regex_structures, load_self_review
+from humanizer_mcp.checker import run_checks
+from humanizer_mcp.checker.loader import load_regex_structures, load_self_review
 
 DATA = pathlib.Path(__file__).resolve().parents[2] / "data"
 

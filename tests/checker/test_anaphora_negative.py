@@ -29,8 +29,8 @@ import pathlib
 
 import pytest
 
-from src.checker.loader import load_regex_structures, load_self_review
-from src.checker.structures import (
+from humanizer_mcp.checker.loader import load_regex_structures, load_self_review
+from humanizer_mcp.checker.structures import (
     find_heuristic_structures,
     find_regex_structures,
     find_rule_of_three_density,

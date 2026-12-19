@@ -208,7 +208,7 @@
     {
       "id": "BS-018",
       "name": "copula_maxim_closer",
-      "description": "A paragraph or section closes on a short abstract-subject copula maxim ('The craft is mostly restraint.'). Generalizes BS-014 beyond rarely/never aphorisms. Detected heuristically (src/checker/structures.py): paragraph-final, <=10 words, opens with The/My/Our, an abstract subject noun, a copula main verb, no proper noun or number.",
+      "description": "A paragraph or section closes on a short abstract-subject copula maxim ('The craft is mostly restraint.'). Generalizes BS-014 beyond rarely/never aphorisms. Detected heuristically (humanizer_mcp/checker/structures.py): paragraph-final, <=10 words, opens with The/My/Our, an abstract subject noun, a copula main verb, no proper noun or number.",
       "detection": { "method": "heuristic", "confidence": "low" },
       "document_budget": 1,
       "gate": "checklist",
@@ -233,7 +233,7 @@
     {
       "id": "BS-020",
       "name": "verb_antithesis_pair",
-      "description": "Two short sentences repeating a content verb with a polarity flip ('AI carries the busywork. It never carries the judgment.'). Verb-based relative of the copula antithesis BS-013. Detected heuristically (src/checker/structures.py): fires only when the negated verb is actually repeated, by form or stem, from the prior sentence, so ordinary narrative ('It never finished.') does not match.",
+      "description": "Two short sentences repeating a content verb with a polarity flip ('AI carries the busywork. It never carries the judgment.'). Verb-based relative of the copula antithesis BS-013. Detected heuristically (humanizer_mcp/checker/structures.py): fires only when the negated verb is actually repeated, by form or stem, from the prior sentence, so ordinary narrative ('It never finished.') does not match.",
       "detection": { "method": "heuristic", "confidence": "low" },
       "gate": "checklist",
       "fix": "Make the positive claim once. If the boundary matters, state it without mirroring the verb in the negative.",

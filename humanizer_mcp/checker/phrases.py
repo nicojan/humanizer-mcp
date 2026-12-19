@@ -3,7 +3,7 @@
 import re
 from collections.abc import Sequence
 
-from src.checker.inflect import inflections
+from humanizer_mcp.checker.inflect import inflections
 
 
 def find_phrases(text: str, phrases: list[str]) -> list[tuple[str, int]]:

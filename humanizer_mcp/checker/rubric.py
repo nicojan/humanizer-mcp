@@ -3,8 +3,8 @@ the full detail texts once on request, filtered by content type."""
 
 from typing import Literal, get_args
 
-from src.checker.loader import load_self_review
-from src.content_types import canonical_content_type
+from humanizer_mcp.checker.loader import load_self_review
+from humanizer_mcp.content_types import canonical_content_type
 
 RubricMode = Literal["short", "full"]
 

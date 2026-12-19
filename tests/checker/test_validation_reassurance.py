@@ -7,9 +7,9 @@ negations ('You're not sure yet.') never match."""
 
 import pytest
 
-from src.checker import run_checks
-from src.checker.loader import load_regex_structures
-from src.checker.structures import find_regex_structures
+from humanizer_mcp.checker import run_checks
+from humanizer_mcp.checker.loader import load_regex_structures
+from humanizer_mcp.checker.structures import find_regex_structures
 
 
 def _hits(text: str) -> list[dict]:

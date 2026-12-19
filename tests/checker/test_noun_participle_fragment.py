@@ -2,7 +2,7 @@
 ('The same board, rebuilt.'). Regex banned_structure, surfaces as must_clear
 (checklist), never hard. Positive cases plus the false-positive guards."""
 
-from src.checker import run_checks
+from humanizer_mcp.checker import run_checks
 
 
 def _names(r):
