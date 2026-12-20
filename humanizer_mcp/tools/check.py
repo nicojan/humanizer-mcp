@@ -52,8 +52,12 @@ def check_text_handler(text: str, content_type: Optional[str], rubric: str = "sh
     return json.dumps(report, separators=(",", ":"), ensure_ascii=False)
 
 
+# Every tool sets structured_output=False. A str return would otherwise also
+# go out as structuredContent {"result": "<the JSON, escaped>"}, and Claude Code
+# shows the model that copy instead of the plain JSON text.
 def register_check_tools(mcp: FastMCP) -> None:
     @mcp.tool(
+        structured_output=False,
         name="humanizer_check_text",
         annotations={
             "title": "Check Text for Humanization Compliance",

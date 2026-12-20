@@ -25,6 +25,8 @@ Two finding categories:
 """
 
 import re
+from bisect import bisect_right
+from itertools import islice
 
 from humanizer_mcp.checker.util import excerpt
 
@@ -133,12 +135,21 @@ def _span_has_finite_verb(span: str) -> bool:
 
 
 def find_comma_splices(text: str) -> list[dict]:
+    """Linear in the text: each comma reads only the next three words, and the
+    sentence start comes from break positions found once. Slicing the rest of
+    the text per comma made a 100k-character input take seconds."""
     out = []
+    # Sentence-break ends over the whole text. No break match can span a
+    # comma, so the breaks ending at or before a comma are exactly those found
+    # in text[:comma].
+    break_ends = [sb.end() for sb in _SENTENCE_BREAK.finditer(text)]
     for m in re.finditer(r",", text):
         ci = m.start()
+        # The verb test needs at most three words: pronoun, optional -ly
+        # adverb, verb.
         toks = [
-            (t.group(0), ci + 1 + t.start(), ci + 1 + t.end())
-            for t in _WORD.finditer(text[ci + 1:])
+            (t.group(0), t.start(), t.end())
+            for t in islice(_WORD.finditer(text, ci + 1), 3)
         ]
         if not toks:
             continue
@@ -163,9 +174,8 @@ def find_comma_splices(text: str) -> list[dict]:
             continue
 
         # Locate the start of the sentence the comma sits in.
-        sent_start = 0
-        for sb in _SENTENCE_BREAK.finditer(text[:ci]):
-            sent_start = sb.end()
+        i = bisect_right(break_ends, ci)
+        sent_start = break_ends[i - 1] if i else 0
         left = text[sent_start:ci]
 
         # Subordinator guard: a dependent clause leading the sentence makes the
