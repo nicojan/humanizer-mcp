@@ -288,12 +288,16 @@ def build_guide_part(content_type: Optional[str], part: Optional[str]) -> dict[s
 # Tool registration
 # ---------------------------------------------------------------------------
 
+# Every tool sets structured_output=False. A str return would otherwise also
+# go out as structuredContent {"result": "<the JSON, escaped>"}, and Claude Code
+# shows the model that copy instead of the plain JSON text.
 def register_read_tools(mcp: FastMCP) -> None:
     """Register all read-only tools with the MCP server."""
 
     # -- Composite endpoints ------------------------------------------------
 
     @mcp.tool(
+        structured_output=False,
         name="humanizer_get_summary",
         annotations={
             "title": "Get Humanization Summary",
@@ -375,6 +379,7 @@ def register_read_tools(mcp: FastMCP) -> None:
         return _compact_json(result)
 
     @mcp.tool(
+        structured_output=False,
         name="humanizer_get_guide",
         meta=GUIDE_RESULT_META,
         annotations={
@@ -408,6 +413,7 @@ def register_read_tools(mcp: FastMCP) -> None:
     # -- Single-layer endpoints ---------------------------------------------
 
     @mcp.tool(
+        structured_output=False,
         name="humanizer_get_application_protocol",
         annotations={
             "title": "Get Application Protocol",
@@ -440,6 +446,7 @@ def register_read_tools(mcp: FastMCP) -> None:
         return _compact_json(_drop_keys(protocol))
 
     @mcp.tool(
+        structured_output=False,
         name="humanizer_get_foundation",
         annotations={
             "title": "Get Foundation Principles",
@@ -469,6 +476,7 @@ def register_read_tools(mcp: FastMCP) -> None:
         return _compact_json(build_foundation_payload())
 
     @mcp.tool(
+        structured_output=False,
         name="humanizer_get_lexical_patterns",
         annotations={
             "title": "Get Lexical Patterns",
@@ -541,6 +549,7 @@ def register_read_tools(mcp: FastMCP) -> None:
         return _compact_json(data)
 
     @mcp.tool(
+        structured_output=False,
         name="humanizer_get_structural_patterns",
         annotations={
             "title": "Get Structural Patterns",
@@ -562,6 +571,7 @@ def register_read_tools(mcp: FastMCP) -> None:
         return _compact_json(data)
 
     @mcp.tool(
+        structured_output=False,
         name="humanizer_get_sentiment_tone",
         annotations={
             "title": "Get Sentiment & Tone Rules",
@@ -582,6 +592,7 @@ def register_read_tools(mcp: FastMCP) -> None:
         return _compact_json(data)
 
     @mcp.tool(
+        structured_output=False,
         name="humanizer_get_discourse_cohesion",
         annotations={
             "title": "Get Discourse Cohesion Rules",
@@ -602,6 +613,7 @@ def register_read_tools(mcp: FastMCP) -> None:
         return _compact_json(data)
 
     @mcp.tool(
+        structured_output=False,
         name="humanizer_get_psycholinguistic_texture",
         annotations={
             "title": "Get Psycholinguistic Texture",
@@ -622,6 +634,7 @@ def register_read_tools(mcp: FastMCP) -> None:
         return _compact_json(data)
 
     @mcp.tool(
+        structured_output=False,
         name="humanizer_get_content_profile",
         annotations={
             "title": "Get Content Profile",
@@ -662,6 +675,7 @@ def register_read_tools(mcp: FastMCP) -> None:
         return _compact_json(result)
 
     @mcp.tool(
+        structured_output=False,
         name="humanizer_get_anti_patterns",
         annotations={
             "title": "Get Anti-Patterns",
@@ -696,6 +710,7 @@ def register_read_tools(mcp: FastMCP) -> None:
         return _compact_json(examples)
 
     @mcp.tool(
+        structured_output=False,
         name="humanizer_get_caveats",
         annotations={
             "title": "Get Caveats & Ethical Boundaries",
